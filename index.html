@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080914">
-  <title>Nova — Calculator</title>
+  <meta name="theme-color" content="#17091A">
+  <title>Nova — Calculator & Colour Studio</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,11 +19,20 @@
 
   <main class="app">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Nova Calculator home">
+      <a class="brand" href="#" aria-label="Nova home">
         <span class="brand-mark">N</span>
-        <span>NOVA<span class="brand-light"> CALCULATOR</span></span>
+        <span>NOVA<span class="brand-light"> STUDIO</span></span>
       </a>
-      <span class="status"><span class="status-dot"></span> READY</span>
+
+      <div class="topbar-right">
+        <span class="status">
+          <span class="status-dot"></span>
+          SYSTEM READY
+        </span>
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span>✦</span> COLOUR STUDIO
+        </button>
+      </div>
     </header>
 
     <section class="workspace">
@@ -37,9 +48,13 @@
         <div class="display">
           <div class="display-top">
             <span>DISPLAY</span>
-            <button class="copy-button" id="copyButton" type="button" title="Copy result">COPY</button>
+            <button class="copy-button" id="copyButton" type="button">COPY</button>
           </div>
-          <div class="expression" id="expression">Ready for calculation</div>
+
+          <div class="expression" id="expression" aria-live="polite">
+            Ready for calculation
+          </div>
+
           <div class="result" id="result" aria-live="polite">0</div>
         </div>
 
@@ -97,13 +112,93 @@
       </aside>
     </section>
 
+    <section class="studio" id="studio">
+      <div class="studio-heading">
+        <div>
+          <p class="eyebrow">MAKE IT YOURS</p>
+          <h2>Colour Studio<span>.</span></h2>
+          <p class="studio-description">
+            Explore palettes, experiment with colours and create your own look.
+          </p>
+        </div>
+
+        <div class="studio-label">
+          <span class="studio-live-dot"></span>
+          LIVE CUSTOMIZATION
+        </div>
+      </div>
+
+      <div class="studio-content">
+        <section class="palette-section">
+          <div class="section-heading">
+            <div>
+              <h3>Explore palettes</h3>
+              <p>16 curated colour combinations</p>
+            </div>
+            <span class="palette-total">16 THEMES</span>
+          </div>
+
+          <div class="palette-grid" id="paletteGrid"></div>
+        </section>
+
+        <section class="custom-section">
+          <div class="section-heading">
+            <div>
+              <h3>Custom colour</h3>
+              <p>Create your own accent colour</p>
+            </div>
+            <span class="custom-icon">✳</span>
+          </div>
+
+          <div class="custom-card">
+            <div class="color-preview" id="colorPreview"></div>
+
+            <div class="color-controls">
+              <label for="colorPicker">PICK A COLOUR</label>
+              <input type="color" id="colorPicker" value="#FF36D1">
+
+              <label for="hexInput">HEX CODE</label>
+              <div class="hex-input-wrap">
+                <span>#</span>
+                <input
+                  type="text"
+                  id="hexInput"
+                  value="FF36D1"
+                  maxlength="6"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Custom HEX colour"
+                >
+              </div>
+
+              <p class="hex-error" id="hexError" aria-live="polite"></p>
+              <button class="apply-color" id="applyColor" type="button">
+                APPLY CUSTOM COLOUR
+              </button>
+            </div>
+          </div>
+
+          <div class="current-theme">
+            <div>
+              <span class="current-label">CURRENT THEME</span>
+              <strong id="currentThemeName">Electric Magenta</strong>
+            </div>
+            <button class="reset-theme" id="resetTheme" type="button">
+              RESET DEFAULT
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <footer class="footer">
-      <span>NOVA CALCULATOR</span>
+      <span>NOVA COLOUR STUDIO</span>
       <span>DESIGNED FOR SIMPLICITY</span>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
